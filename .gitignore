@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+.arduino-build/
+
+data/logs/*.csv
+!data/logs/.gitkeep
+
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
