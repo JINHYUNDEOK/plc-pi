@@ -32,8 +32,9 @@ def test_health_endpoint():
     assert response.get_json()["status"] == "ok"
 
 
-def test_dashboard_template_is_available():
+def test_root_describes_available_api():
     client = app.test_client()
     response = client.get("/")
     assert response.status_code == 200
-    assert b"Solar Monitor" in response.data
+    assert response.get_json()["service"] == "plc-solar-system"
+    assert response.get_json()["frontend"] == "not included in the original project files"

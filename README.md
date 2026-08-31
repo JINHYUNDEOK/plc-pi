@@ -1,6 +1,6 @@
-# PLC-Pi Solar Tracker
+# PLC Solar Tracking System
 
-PLC의 운전 신호와 Arduino 기반 태양광 추적 장치를 연결하고, Raspberry Pi에서 발전 데이터를 수집·표시하는 프로젝트입니다.
+PLC의 운전 신호와 Arduino 기반 태양광 추적 장치를 연결하고, Raspberry Pi에서 발전 데이터를 수집하는 프로젝트입니다.
 
 ## 시스템 구성
 
@@ -14,17 +14,17 @@ flowchart LR
     UNO --> LCD[20x4 I2C LCD]
     UNO -->|USB Serial 115200| PI[Raspberry Pi]
     PI --> CSV[일별 CSV 로그]
-    CSV --> WEB[Flask 대시보드]
+    CSV --> API[Flask 데이터 API]
 ```
 
-PLC 정지·가동 신호는 PC817을 거쳐 Arduino D2·D3에 Active LOW로 입력됩니다. Arduino는 밝기를 스캔해 최적 패널 각도를 찾고 전압·전류·전력·조도를 직렬 포트로 전송합니다. Raspberry Pi는 이를 일별 CSV로 저장하고 웹 화면에 최근 측정값을 표시합니다.
+PLC 정지·가동 신호는 PC817을 거쳐 Arduino D2·D3에 Active LOW로 입력됩니다. Arduino는 밝기를 스캔해 최적 패널 각도를 찾고 전압·전류·전력·조도를 직렬 포트로 전송합니다. Raspberry Pi는 이를 일별 CSV로 저장하며, Flask 코드는 최근 측정값을 JSON으로 제공합니다. 원본 자료에는 대시보드용 HTML이 포함되어 있지 않습니다.
 
 ## 저장소 구조
 
 ```text
 arduino/plc_pi_uno/          Arduino Uno 펌웨어
 raspberry_pi/collector.py    USB 직렬 데이터 수집기
-raspberry_pi/web/            Flask API와 로컬 대시보드
+raspberry_pi/web/            Flask 데이터 API
 data/logs/                   실행 중 생성되는 CSV 위치
 docs/                        배선, 프로토콜, 설치 문서
 tests/                       Python 파서와 웹 API 테스트
@@ -57,7 +57,7 @@ python raspberry_pi/collector.py
 python raspberry_pi/web/app.py
 ```
 
-브라우저에서 `http://<Raspberry-Pi-IP>:1234`로 접속합니다. 포트 자동 탐색이 실패하면 수집기를 `python raspberry_pi/collector.py --port /dev/ttyACM0`처럼 실행합니다.
+`http://<Raspberry-Pi-IP>:1234/api/data`에서 최근 측정값 JSON을 확인합니다. 원본 자료에는 이를 시각화하는 프런트엔드가 없습니다. 포트 자동 탐색이 실패하면 수집기를 `python raspberry_pi/collector.py --port /dev/ttyACM0`처럼 실행합니다.
 
 ## 환경 변수
 

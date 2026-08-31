@@ -1,1 +1,1 @@
-"""Raspberry Pi telemetry collection and dashboard package."""
+"""Raspberry Pi telemetry collection and API package."""

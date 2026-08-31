@@ -1,1 +1,1 @@
-"""Flask dashboard package."""
+"""Flask telemetry API package."""

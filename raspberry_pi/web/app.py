@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Serve the latest PLC/solar telemetry as a small local dashboard."""
+"""Serve the latest PLC/solar telemetry through a JSON API."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from flask import Flask, jsonify, render_template
+from flask import Flask, jsonify
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
@@ -49,8 +49,14 @@ def get_latest_data(
 
 
 @app.get("/")
-def index() -> str:
-    return render_template("index.html")
+def index():
+    return jsonify(
+        {
+            "service": "plc-solar-system",
+            "frontend": "not included in the original project files",
+            "endpoints": ["/api/data", "/api/health"],
+        }
+    )
 
 
 @app.get("/api/data")

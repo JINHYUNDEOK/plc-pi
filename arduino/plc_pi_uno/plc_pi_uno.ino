@@ -1,4 +1,4 @@
-// Arduino PLC-Pi solar tracker firmware.
+// Arduino PLC solar tracker firmware.
 #include <Wire.h>
 #include <INA219_WE.h>
 #include <LiquidCrystal_I2C.h>
